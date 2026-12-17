@@ -1,3 +1,5 @@
+using itversity_retail_db;
+
 select * from categories;
 
 select * from customers;
@@ -60,10 +62,17 @@ from products;
 select *, lag(product_price) over (order by product_price desc) as prev_product_price
 from products;
 
--- lead
+-- lead(opposite of lag)
 
 select *, lead(product_price) over (order by product_price desc)
 as next_product_price
 from products;
+
+
+
+
+
+
+
 
 
