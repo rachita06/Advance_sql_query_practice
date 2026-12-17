@@ -94,17 +94,82 @@ END;
 -- EXECUTE 
 call spproductcategory();
 
+select product_price from products;
+-- stored procedure with multiple paramaters
+create procedure spproductprice(
+IN min_price DECIMAL(10,2),
+IN max_price DECIMAL(10,2)
+
+
+)
+BEGIN 
+	select *
+	from products 
+	where product_price BETWEEN 
+	min_price AND max_price;
+END;
+
+-- execute
+CALL spproductprice(28,90);
+
+-- stored procedure with like operator
+
+select customer_fname from customers;
+
+create procedure spcustomername(
+IN c_name VARCHAR(50)
+)
+BEGIN 
+	select * from customers 
+	where customer_fname LIKE
+	CONCAT(C_name,'%');
+END;
+
+CALL spcustomername('R');
 
 
 
+-- stored procedure with count
+create procedure spproductcount()
+BEGIN 
+	select count(*) AS 
+total_products
+	from products;
+END;
 
+show procedure status
+where db = 'itversity_retail_db';
 
+-- to execute procedure
+CALL spproductcount();
 
+--- maximum oroduct price
 
+CREATE PROCEDURE spMaxPrice()
+BEGIN
+    SELECT MAX(product_price) AS maximum_price
+    FROM products;
+END;
+--execute
+CALL spMaxPrice();
 
+-- find minimum product price
+CREATE PROCEDURE spMinPrice()
+BEGIN
+    SELECT MIN(product_price) AS minimum_price
+    FROM products;
+END;
 
+CALL spMinPrice();
 
+--find average product price
+CREATE PROCEDURE spAvgPrice()
+BEGIN
+    SELECT AVG(product_price) AS average_price
+    FROM products;
+END;
 
+CALL spAvgPrice();
 
 
 
