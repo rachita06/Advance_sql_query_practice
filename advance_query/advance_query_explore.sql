@@ -110,7 +110,19 @@ from sales_data
 order by customer_name asc;
 
 
+-- view
+ create view customer_sales_view as 
+ SELECT 
+ customer_id,
+ customer_name,
+ customer_country,
+ product_name,
+ total_amount
+ from sales_data;
 
+select * from customer_sales_view;
 
+select * from customer_sales_view
+where customer_id = 2;
 
 
