@@ -45,32 +45,6 @@ select * from products as p
 right join suppliers as s
 on p.supplier_id = s.supplier_id;
 
--- right anti join
-select oi.*
-from products p
-right join order_items oi
-on p.product_id = oi.product_id 
-where p.product_id is null;
-
-
-
--- left anti join
-
-select oi.*
-from products p
-left join order_items oi
-on p.product_id = oi.product_id 
-where p.product_id is  NOT null;
-
--- self join
-select 
-s1.supplier_id,
-s2.supplier_id
-from suppliers as s1
-inner join suppliers as s2
-on s1.supplier_id = s2.supplier_id;
-
-
 
 -- cross join
 select product_name,
@@ -163,23 +137,30 @@ limit 10;
 
 
 
+-- right anti join
+select oi.*
+from products p
+right join order_items oi
+on p.product_id = oi.product_id 
+where p.product_id is null;
 
 
 
+-- left anti join
 
+select oi.*
+from products p
+left join order_items oi
+on p.product_id = oi.product_id 
+where p.product_id is  NOT null;
 
-
-
-
-
-
-
-
-
-
-
-
-
+-- self join
+select 
+s1.supplier_id,
+s2.supplier_id
+from suppliers as s1
+inner join suppliers as s2
+on s1.supplier_id = s2.supplier_id;
 
 
 
