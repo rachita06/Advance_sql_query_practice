@@ -75,8 +75,8 @@ products.product_name
 )
 select product_category,
 product_name,
-total_quantity as total_quantity,
-rnk
+total_quantity as total_qty
+
 from best_seller_each_category_ranks
 where rnk =1
  -- sorting product categories in ascending alphabetical
